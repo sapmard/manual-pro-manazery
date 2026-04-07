@@ -1,0 +1,390 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Manuál pro manažery po skončení úvěrové kampaně</title>
+  <style>
+    :root{
+      --bright-blue:#2087ED;
+      --teal:#02A3A4;
+      --forest:#028661;
+      --apple:#0CB43F;
+      --orange:#FF6613;
+      --aubergine:#721C7A;
+      --stone:#245375;
+      --white:#FFFFFF;
+      --light-grey:#EAEAF0;
+      --dark-grey:#6C7999;
+      --anthracite:#303030;
+      --bg:#F7F9FC;
+      --card:#FFFFFF;
+      --line:#D9E2EC;
+      --shadow:0 10px 24px rgba(36, 83, 117, 0.10);
+      --radius:10px;
+      --radius-sm:6px;
+    }
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth}
+    body{
+      margin:0;
+      font-family:Inter, Arial, Helvetica, sans-serif;
+      color:var(--anthracite);
+      background:linear-gradient(180deg, #F7F9FC 0%, #EEF4F8 100%);
+      line-height:1.6;
+    }
+    .wrap{max-width:1200px;margin:0 auto;padding:28px 20px 80px;}
+    .hero{
+      background:linear-gradient(135deg, var(--bright-blue) 0%, var(--stone) 100%);
+      color:var(--white);
+      border-radius:var(--radius);
+      padding:36px 32px;
+      box-shadow:var(--shadow);
+      margin-bottom:20px;
+      position:relative;
+      overflow:hidden;
+    }
+    .hero::after{
+      content:"";
+      position:absolute;
+      right:-60px;
+      top:-40px;
+      width:240px;
+      height:240px;
+      border-radius:24px;
+      background:linear-gradient(135deg, rgba(255,255,255,0.10), rgba(255,255,255,0.02));
+      transform:rotate(18deg);
+    }
+    .hero h1{margin:0 0 10px;font-size:2.15rem;line-height:1.12;position:relative;z-index:1;}
+    .hero p{margin:0;font-size:1.02rem;max-width:920px;opacity:.97;position:relative;z-index:1;}
+    .nav{
+      display:grid;
+      grid-template-columns:repeat(auto-fit,minmax(180px,1fr));
+      gap:10px;
+      margin:18px 0 22px;
+    }
+    .nav a{
+      display:block;text-decoration:none;padding:12px 14px;border-radius:999px;border:1px solid #D6E5F5;
+      background:#F1F6FB;color:var(--stone);font-weight:700;text-align:center;transition:all .2s ease;
+    }
+    .nav a:hover{background:var(--bright-blue);color:var(--white);border-color:var(--bright-blue);transform:translateY(-1px);}
+    .section{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:26px;margin-bottom:18px;box-shadow:var(--shadow);}
+    h2{margin:0 0 10px;font-size:1.65rem;color:var(--stone);}
+    h3{margin:0 0 8px;font-size:1.1rem;color:var(--stone);}
+    h4{margin:0 0 8px;font-size:1rem;color:var(--stone);}
+    p{margin:0 0 12px}
+    ul,ol{margin:8px 0 0 22px}
+    li{margin:6px 0}
+    .lead{font-size:1.05rem;color:var(--anthracite);}
+    .callout{
+      background:linear-gradient(90deg, rgba(2,163,164,0.10), rgba(32,135,237,0.08));
+      border-left:5px solid var(--teal);border-radius:var(--radius-sm);padding:14px 16px;margin-top:12px;font-weight:700;color:var(--stone);
+    }
+    .quote{
+      background:#F8FBFE;border:1px dashed #C7DDF4;border-radius:var(--radius-sm);padding:14px 16px;margin:10px 0 14px;font-weight:700;color:var(--stone);
+    }
+    .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px;margin-top:12px;}
+    .card{border:1px solid var(--line);border-radius:var(--radius);background:#FBFCFE;padding:16px;}
+    .card.blue{border-top:5px solid var(--bright-blue)}
+    .card.teal{border-top:5px solid var(--teal)}
+    .card.forest{border-top:5px solid var(--forest)}
+    .card.apple{border-top:5px solid var(--apple)}
+    .card.orange{border-top:5px solid var(--orange)}
+    .card.aubergine{border-top:5px solid var(--aubergine)}
+    .steps,.timeline{display:grid;gap:12px;margin-top:14px;}
+    .step,.timebox{border:1px solid var(--line);border-radius:var(--radius);padding:16px;background:#FFF;}
+    .step-title{display:flex;align-items:center;gap:10px;margin-bottom:8px;font-weight:700;color:var(--stone);}
+    .badge{
+      display:inline-flex;align-items:center;justify-content:center;width:34px;height:34px;border-radius:999px;background:var(--bright-blue);color:var(--white);font-weight:700;flex:0 0 auto;
+    }
+    .time{
+      display:inline-block;padding:5px 10px;border-radius:999px;background:#F1F6FB;border:1px solid #D6E5F5;color:var(--stone);font-weight:700;margin-bottom:8px;
+    }
+    .worksheet{border:1px solid var(--line);border-radius:var(--radius);background:#FFF;padding:18px;margin-top:14px;}
+    .field{min-height:54px;border:1px solid #DDE6EF;border-radius:8px;background:#FFF;padding:10px 12px;margin:8px 0 12px;}
+    .download-btn{
+      display:inline-block;margin-top:12px;padding:10px 14px;border-radius:999px;background:var(--bright-blue);color:var(--white);text-decoration:none;font-weight:700;transition:transform .2s ease, background .2s ease;
+    }
+    .download-btn:hover{background:var(--stone);transform:translateY(-1px);} .download-btn{cursor:pointer;}
+    @media print{body{background:#fff}.section,.hero{box-shadow:none}.nav{display:none}}
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header class="hero">
+      <h1>Manuál pro manažery po skončení úvěrové kampaně</h1>
+      <p>Praktický návod, co přesně má manažer dělat se svými lidmi po kampani, aby téma úvěrů a bydlení nespadlo, ale stalo se běžnou součástí každodenní práce pobočky.</p>
+    </header>
+
+    <nav class="nav">
+      <a href="#cil">Hlavní cíl</a>
+      <a href="#co-zustava">Co má zůstat</a>
+      <a href="#po-kampani">Co udělat hned</a>
+      <a href="#tydenni-rytmus">Týdenní rytmus</a>
+      <a href="#one-to-one">1:1 s bankéřem</a>
+      <a href="#ranni-trenink">Ranní trénink</a>
+      <a href="#workshopy">Workshopy</a>
+      <a href="#naslech">Náslech</a>
+      <a href="#listy">Pracovní listy</a>
+    </nav>
+
+    <section class="section" id="cil">
+      <h2>Hlavní cíl</h2>
+      <p class="lead">Po kampani nesmí téma zmizet. Cíl manažera je jednoduchý: <strong>udržet úvěry a bydlení živé tak dlouho, dokud se z nich nestane běžný návyk bankéře.</strong></p>
+      <div class="callout">Po kampani nezačíná klid. Po kampani začíná pravidelná manažerská práce: vracet téma, chtít přípravu, trénovat otázky, dělat náslechy a dávat konkrétní zpětnou vazbu.</div>
+    </section>
+
+    <section class="section" id="co-zustava">
+      <h2>Co má po kampani zůstat v každodenní práci</h2>
+      <div class="grid">
+        <div class="card blue">
+          <h3>1. Bankéř se na úvěry a bydlení ptá pravidelně</h3>
+          <ul>
+            <li>Jak dnes přemýšlíte o svém bydlení?</li>
+            <li>Co se u vás doma nebo v rodině teď mění?</li>
+            <li>Jaké plány máte kolem bydlení, oprav nebo vybavení domácnosti?</li>
+            <li>Jak máte dnes nastavenou rezervu pro větší nebo nečekané výdaje?</li>
+          </ul>
+        </div>
+        <div class="card teal">
+          <h3>2. Bankéř dělá krátkou přípravu na schůzku</h3>
+          <p>Příprava nemá být složitá. Stačí 3 minuty: rychle se podívá na klienta, ujasní si, co už ví, co potřebuje zjistit a s jakou jednou až dvěma otázkami na schůzku jde.</p>
+        </div>
+        <div class="card forest">
+          <h3>3. Bankéř si připravuje otázky</h3>
+          <p>Nejen cíl schůzky. Má si jednoduše říct: co o klientovi ještě nevím, co potřebuji zjistit a jak se ho na to zeptám.</p>
+        </div>
+        <div class="card apple">
+          <h3>4. Bankéř přemýšlí v řešení</h3>
+          <p>Nehledá jen jeden produkt. Přemýšlí, co klientovi dává smysl jako celek: úvěr, rezerva, ochrana, spoření, další návazné řešení.</p>
+        </div>
+        <div class="card orange">
+          <h3>5. Bankéř pracuje s rozpočtem</h3>
+          <p>Neřeší jen nabídku. Řeší, co klient unese, co mu chybí a co mu pomůže zvládnout situaci bezpečněji a dlouhodoběji.</p>
+        </div>
+        <div class="card aubergine">
+          <h3>6. Manažer se k tématu pořád vrací</h3>
+          <p>Nestačí to říct jednou. Manažer musí téma opakovat, kontrolovat, otevírat na poradách, vracet do 1:1 a hodnotit v násleších.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="po-kampani">
+      <h2>Co má manažer udělat hned po skončení kampaně</h2>
+      <div class="steps">
+        <div class="step">
+          <div class="step-title"><span class="badge">1</span>Řekni týmu, že téma nekončí</div>
+          <div class="quote">„Kampaň skončila, ale téma nekončí. Budeme se na to dál ptát, dál to trénovat a dál zlepšovat.“</div>
+        </div>
+        <div class="step">
+          <div class="step-title"><span class="badge">2</span>Nastav jednoduchá pravidla</div>
+          <ul>
+            <li>Každý bankéř má být připravený na klientské schůzky.</li>
+            <li>Každý bankéř má mít připravené otázky, ne jen cíl schůzky.</li>
+            <li>Každý bankéř má aktivně otevírat téma bydlení a úvěrů.</li>
+            <li>Každý bankéř má hledat i návazná řešení.</li>
+            <li>Každý bankéř má být připraven své uvažování vysvětlit.</li>
+          </ul>
+        </div>
+        <div class="step">
+          <div class="step-title"><span class="badge">3</span>Zařaď téma do ranních porad a 1:1</div>
+          <p>Ne jednou za měsíc. Ideálně každý týden krátký blok a pravidelně i v individuálních rozhovorech.</p>
+        </div>
+        <div class="step">
+          <div class="step-title"><span class="badge">4</span>Začni dělat náslechy a rozbory</div>
+          <p>Nevěř jen tomu, že se to děje. Dívej se a poslouchej, jak bankéř otevírá téma, jak se ptá, jak reaguje a co doporučuje.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="tydenni-rytmus">
+      <h2>Týdenní rytmus manažera</h2>
+      <p class="lead">Tohle je jednoduchý provozní rytmus, který má manažer držet každý týden.</p>
+      <div class="timeline">
+        <div class="timebox"><div class="time">Každý týden</div><h3>1. Otevřít téma na poradě</h3><p>Vyhraď 10 až 15 minut na úvěry a bydlení. Připomeň, proč je to důležité, a vytáhni konkrétní situace z praxe.</p></div>
+        <div class="timebox"><div class="time">Každý týden</div><h3>2. Projít 2 až 4 klientské přípravy</h3><p>Nech bankéře popsat klienta, logiku přípravy, připravené otázky a možné další řešení.</p></div>
+        <div class="timebox"><div class="time">Každý týden</div><h3>3. Udělat krátký trénink</h3><p>Jedna modelovka, jedna kombinace produktů, jeden rozbor rozhovoru nebo příprava na schůzku.</p></div>
+        <div class="timebox"><div class="time">Každý týden</div><h3>4. Udělat 1:1 nebo mini koučink</h3><p>Každý bankéř potřebuje individuální vedení, ne jen společnou poradu.</p></div>
+        <div class="timebox"><div class="time">Každý týden</div><h3>5. Udělat náslech nebo rozbor konkrétní situace</h3><p>Po náslechu dej jasnou zpětnou vazbu: co bylo dobré, co chybělo a co má bankéř udělat příště jinak.</p></div>
+      </div>
+    </section>
+
+    <section class="section" id="one-to-one">
+      <h2>Jak má vypadat 1:1 s bankéřem</h2>
+      <p class="lead">Cíl 1:1 není jen kontrola. Cíl je vést bankéře k tomu, aby víc přemýšlel, víc se ptal, lépe se připravoval a nebál se tématu.</p>
+      <div class="steps">
+        <div class="step"><div class="step-title"><span class="badge">1</span>Vyber jednoho konkrétního klienta nebo jednu situaci</div><div class="quote">„Vezmi si jednoho konkrétního klienta, kterého teď řešíš. Pověz mi, co o něm víš a co s ním chceš dělat.“</div></div>
+        <div class="step"><div class="step-title"><span class="badge">2</span>Nech bankéře popsat přípravu</div><ul><li>Jak ses na schůzku připravil?</li><li>Co už o klientovi víš?</li><li>Co o klientovi ještě potřebuješ zjistit?</li><li>Jaká je podle tebe hlavní potřeba klienta?</li></ul></div>
+        <div class="step"><div class="step-title"><span class="badge">3</span>Ptej se na otázky, ne jen na nabídku</div><ul><li>Jak se klienta zeptáš, abys zjistil víc?</li><li>Která otázka ti pomůže pochopit jeho situaci?</li><li>Jak navážeš, když klient odpoví obecně?</li></ul></div>
+        <div class="step"><div class="step-title"><span class="badge">4</span>Rozšiř uvažování bankéře</div><ul><li>Co dalšího by tomu klientovi mohlo dávat smysl?</li><li>Kde je prostor pro kombinaci produktů?</li><li>Jak by klientovi pomohla větší jistota, rezerva nebo ochrana?</li></ul></div>
+        <div class="step"><div class="step-title"><span class="badge">5</span>Domluv jeden konkrétní úkol</div><div class="quote">„Nechci, aby ses zlepšil ve všem. Chci, aby ses tento týden soustředil na jednu konkrétní věc.“</div><ul><li>u 3 klientů otevřeš téma bydlení,</li><li>u 2 klientů si předem napíšeš otázky,</li><li>u 1 klienta navrhneš kombinaci produktů,</li><li>po jedné schůzce si uděláš sebereflexi.</li></ul></div>
+      </div>
+    </section>
+
+    <section class="section" id="ranni-trenink">
+      <h2>Jak má manažer odvézt ranní trénink</h2>
+      <p class="lead">Jednoduchý formát na 20 až 40 minut. Bez složité přípravy. Prakticky, krátce a nad reálnými klienty.</p>
+      <div class="timeline">
+        <div class="timebox"><div class="time">Krok 1</div><h3>Vyber 2 až 4 klientské přípravy</h3><div class="quote">„Dnes si projdeme přípravy na klienty. Nezajímá mě jen cíl schůzky, ale hlavně otázky a logika, jak o klientovi přemýšlíš.“</div></div>
+        <div class="timebox"><div class="time">Krok 2</div><h3>Jeden bankéř představí klienta</h3><p>Řekne, kdo je klient, co o něm ví, co o něm ještě neví a na co se chce zeptat.</p></div>
+        <div class="timebox"><div class="time">Krok 3</div><h3>Manažer se začne doptávat</h3><ul><li>Co ještě potřebuješ pochopit?</li><li>Jak se na to klienta zeptáš?</li><li>Kde vidíš další příležitost?</li><li>Jak bys otevřel širší rozhovor o jeho situaci?</li></ul></div>
+        <div class="timebox"><div class="time">Krok 4</div><h3>Zapoj ostatní</h3><div class="quote">„Pomozte mu. Co byste se klienta ptali vy? Co dalšího byste zvažovali? Jakou kombinaci byste tam viděli?“</div></div>
+        <div class="timebox"><div class="time">Krok 5</div><h3>Vytáhni 1 až 2 jasná pravidla</h3><ul><li>Nejdeme na schůzku bez otázek.</li><li>Nekončíme u první potřeby.</li><li>U úvěru přemýšlíme i o rezervě a ochraně.</li><li>Klientovi doporučujeme řešení, ne izolovaný produkt.</li></ul></div>
+        <div class="timebox"><div class="time">Krok 6</div><h3>Zadej malý úkol do praxe</h3><ul><li>Dnes každý otevře téma bydlení aspoň u jednoho klienta.</li><li>Každý si připraví otázky ke dvěma schůzkám.</li><li>Každý zkusí u jednoho klienta najít vhodnou kombinaci produktů.</li></ul></div>
+      </div>
+    </section>
+
+    <section class="section" id="workshopy">
+      <h2>Hotové tréninky a aktivity pro manažera</h2>
+      <div class="grid">
+        <div class="card blue">
+          <h3>Workshop 1: Příprava na schůzku</h3>
+          <p><strong>Cíl:</strong> naučit bankéře, že kvalitní schůzka začíná před schůzkou.</p>
+          <ol><li>Vyber 2 až 3 klienty.</li><li>Nech bankéře udělat krátkou přípravu.</li><li>Chtej po nich, co ví, co neví a na co se zeptají.</li><li>Rozebírej, co ještě potřebují zjistit.</li><li>Na konci si každý zapíše 3 otázky do praxe.</li></ol>
+          <a class="download-btn" href="#" data-download="workshop_1_priprava_na_schuzku.html">Stáhnout detail workshopu</a>
+        </div>
+
+        <div class="card teal">
+          <h3>Workshop 2: Kombinace produktů</h3>
+          <p><strong>Cíl:</strong> naučit bankéře přemýšlet v souvislostech, ne v jednom produktu.</p>
+          <ol><li>Rozděl lidi do dvojic nebo trojic.</li><li>Každé skupině dej jednu kombinaci.</li><li>Nech je vymyslet 2 argumenty pro klienta.</li><li>Každá skupina krátce odprezentuje.</li><li>Na závěr dej krátký role-play.</li></ol>
+          <p><strong>Příklady kombinací:</strong> úvěr + kontokorent, úvěr + kreditní karta, úvěr + pojištění, úvěr + spoření, úvěr + rezerva.</p>
+          <a class="download-btn" href="#" data-download="workshop_2_kombinace_produktu.html">Stáhnout detail workshopu</a>
+        </div>
+
+        <div class="card forest">
+          <h3>Workshop 3: Otázky místo produktů</h3>
+          <p><strong>Cíl:</strong> naučit bankéře doptávat se tak, aby sami objevili potřebu klienta.</p>
+          <ol><li>Vezmi typickou klientskou situaci.</li><li>Nech bankéře sepsat otevřené otázky.</li><li>Vyberte nejlepší formulace.</li><li>Zkoušejte, jak na odpověď klienta navázat.</li></ol>
+          <a class="download-btn" href="#" data-download="workshop_3_otazky_misto_produktu.html">Stáhnout detail workshopu</a>
+        </div>
+
+        <div class="card orange">
+          <h3>Workshop 4: Rozbor reálného rozhovoru</h3>
+          <p><strong>Cíl:</strong> učit se z praxe, ne z teorie.</p>
+          <ol><li>Vezmi reálnou situaci nebo rozhovor.</li><li>Rozeberte, kde bylo dobře otevřené téma.</li><li>Ukažte, kde chybělo doptání.</li><li>Hledejte, co dalšího šlo doporučit.</li></ol>
+          <a class="download-btn" href="#" data-download="workshop_4_rozbor_realneho_rozhovoru.html">Stáhnout detail workshopu</a>
+        </div>
+
+        <div class="card apple">
+          <h3>Aktivita: 10minutovka na poradě</h3>
+          <p><strong>Kdy:</strong> když nemáš prostor na celý workshop.</p>
+          <ul><li>Jeden bankéř popíše klienta, kterého dnes řeší.</li><li>Ostatní doplní, na co by se ptali.</li><li>Manažer vytáhne 1 pravidlo do praxe.</li></ul>
+          <a class="download-btn" href="#" data-download="aktivita_10minutovka_na_porade.html">Stáhnout detail aktivity</a>
+        </div>
+
+        <div class="card aubergine">
+          <h3>Aktivita: Sdílení dobré praxe</h3>
+          <p><strong>Cíl:</strong> posilovat jistotu a ukazovat, že to jde.</p>
+          <ul><li>Kdo tento týden dobře otevřel téma?</li><li>Kde se povedlo najít další příležitost?</li><li>Jaká formulace zafungovala?</li></ul>
+          <a class="download-btn" href="#" data-download="aktivita_sdileni_dobre_praxe.html">Stáhnout detail aktivity</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="naslech">
+      <h2>Jak má manažer dělat náslech</h2>
+      <p class="lead">Náslech není jen kontrola. Je to nástroj rozvoje. Manažer má sledovat konkrétní body a po rozhovoru dát jednoduchou, použitelnou zpětnou vazbu.</p>
+      <div class="grid">
+        <div class="card blue">
+          <h3>Co sleduj</h3>
+          <ul>
+            <li>jak bankéř otevřel téma potřeby?</li>
+            <li>jak otevřeně se ptal?</li>
+            <li>jak se doptával, když klient odpověděl obecně?</li>
+            <li>jak hledal širší řešení pro klienta?</li>
+            <li>jak vysvětlil přínos doporučení?</li>
+          </ul>
+        </div>
+        <div class="card teal">
+          <h3>Co dej po náslechu</h3>
+          <ul>
+            <li>1 věc, která byla dobrá,</li>
+            <li>1 věc, kterou má příště udělat jinak,</li>
+            <li>1 konkrétní věc, kterou si má vyzkoušet.</li>
+          </ul>
+          <div class="quote">„Tohle bylo silné. Tady ses mohl víc doptat. Příště si zkus pohlídat právě tohle.“</div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="listy">
+      <h2>Pracovní listy</h2>
+      <div class="worksheet">
+        <h3>Pracovní list pro manažera – 1:1 s bankéřem</h3>
+        <h4>Před 1:1 si připrav</h4>
+        <div class="field">Jakého klienta nebo situaci budeme řešit?</div>
+        <div class="field">Co chci u bankéře dnes rozvíjet?</div>
+        <div class="field">Jaký jeden konkrétní posun od něj chci?</div>
+        <h4>Na konci 1:1 zapiš</h4>
+        <div class="field">Co bylo silné</div>
+        <div class="field">Co potřebuje zlepšit</div>
+        <div class="field">Na čem bude pracovat do příště</div>
+        <div class="field">Jak to ověřím</div>
+      </div>
+
+      <div class="worksheet">
+        <h3>Pracovní list pro manažera – náslech</h3>
+        <div class="field">Jak bankéř otevřel téma?</div>
+        <div class="field">Na co se ptal dobře?</div>
+        <div class="field">Kde se měl doptat víc?</div>
+        <div class="field">Jaké další řešení šlo nabídnout?</div>
+        <div class="field">Jaký bude další rozvojový krok?</div>
+      </div>
+
+      <div class="worksheet">
+        <h3>Pracovní list pro bankéře – příprava na schůzku</h3>
+        <div class="field">Kdo je klient a co o něm vím?</div>
+        <div class="field">Co o klientovi ještě nevím?</div>
+        <div class="field">Co potřebuji zjistit?</div>
+        <div class="field">Jaké 3 otevřené otázky si připravím?</div>
+        <div class="field">Co může být hlavní řešení a co doplňkové řešení?</div>
+      </div>
+
+      <div class="worksheet">
+        <h3>Pracovní list pro bankéře – sebereflexe po schůzce</h3>
+        <div class="field">Jak se mi podařilo otevřít rozhovor o situaci klienta?</div>
+        <div class="field">Na co jsem se ptal dobře?</div>
+        <div class="field">Kde jsem se měl doptat víc?</div>
+        <div class="field">Jakou příležitost jsem využil a jakou ne?</div>
+        <div class="field">Co udělám příště lépe?</div>
+      </div>
+    </section>
+
+    <section class="section">
+      <h2>Co má manažer lidem doslova říkat</h2>
+      <div class="quote">„Nechci po tobě slyšet jen cíl schůzky. Chci slyšet, co o klientovi víš, co chceš zjistit a na co se ho budeš ptát.“</div>
+      <div class="quote">„Nepřipravuj si jen to, co klientovi nabídneš. Připrav si hlavně otázky. Dobrá otázka ti otevře víc než hotová nabídka.“</div>
+      <div class="quote">„Nekonči u jedné potřeby. Přemýšlej, co tomu klientovi dává smysl jako celek.“</div>
+      <div class="quote">„Nechci, abys byl specialista na všechno. Chci, abys uměl poznat příležitost, otevřít téma a dobře navázat.“</div>
+      <div class="quote">„Tohle není jednorázová kampaň. Tohle je způsob práce, který chceme dostat do běžného fungování pobočky.“</div>
+    </section>
+  </div>
+
+<script>
+const embeddedDetailFiles = {"workshop_1_priprava_na_schuzku.html": "<!DOCTYPE html>\n<html lang=\"cs\">\n<head>\n<meta charset=\"UTF-8\" />\n<meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\" />\n<title>Workshop 1: Příprava na schůzku</title>\n<style>\n:root{\n  --bright-blue:#2087ED;\n  --teal:#02A3A4;\n  --forest:#028661;\n  --apple:#0CB43F;\n  --orange:#FF6613;\n  --aubergine:#721C7A;\n  --stone:#245375;\n  --white:#FFFFFF;\n  --line:#D9E2EC;\n  --anthracite:#303030;\n  --radius:10px;\n  --radius-sm:6px;\n  --shadow:0 10px 24px rgba(36, 83, 117, 0.10);\n}\n*{box-sizing:border-box}\nbody{\n  margin:0;\n  font-family:Inter, Arial, Helvetica, sans-serif;\n  color:var(--anthracite);\n  background:linear-gradient(180deg,#F7F9FC 0%, #EEF4F8 100%);\n  line-height:1.6;\n}\n.wrap{max-width:1000px;margin:0 auto;padding:28px 20px 60px;}\n.hero{\n  background:linear-gradient(135deg,var(--bright-blue) 0%, var(--stone) 100%);\n  color:var(--white);\n  border-radius:var(--radius);\n  padding:28px 26px;\n  box-shadow:var(--shadow);\n  margin-bottom:18px;\n}\n.section{\n  background:var(--white);\n  border:1px solid var(--line);\n  border-radius:var(--radius);\n  padding:22px;\n  box-shadow:var(--shadow);\n  margin-bottom:16px;\n}\nh1{margin:0 0 8px;line-height:1.15}\nh2{margin:0 0 10px;color:var(--stone)}\nh3{margin:16px 0 8px;color:var(--stone)}\np{margin:0 0 12px}\nol,ul{margin:8px 0 0 22px}\nli{margin:6px 0}\n.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}\n.box{border:1px solid var(--line);border-radius:var(--radius-sm);padding:12px;background:#FBFCFE;}\n.quote{\n  background:#F8FBFE;\n  border:1px dashed #C7DDF4;\n  border-radius:var(--radius-sm);\n  padding:14px 16px;\n  margin:10px 0 14px;\n  font-weight:700;\n  color:var(--stone);\n}\n</style>\n</head>\n<body>\n<div class=\"wrap\">\n  <header class=\"hero\">\n    <h1>Workshop 1: Příprava na schůzku</h1>\n    <p>Detailní návod pro manažera. Cíl: ukázat lidem, že příprava má být krátká, jednoduchá a praktická.</p>\n  </header>\n  <section class=\"section\">\n    <div class=\"grid\"><div class=\"box\"><strong>Délka</strong><br>30 až 40 minut</div><div class=\"box\"><strong>Pomůcky</strong><br>seznam klientů, poznámky, insighty, portfolio, pracovní list</div><div class=\"box\"><strong>Výstup</strong><br>každý bankéř odchází se 3 otázkami pro konkrétní schůzku</div></div>\n    <h2>Krok po kroku</h2>\n    <ol><li><strong>Uveď workshop.</strong><br>Přímá řeč: <em>„Dnes neřešíme složitou přípravu. Chci vám ukázat krátkou tříminutovou přípravu, která vám pomůže jít na schůzku jistěji.“</em></li><li><strong>Vyber 2 až 3 reálné klienty.</strong><br>Takové, u kterých může být prostor pro bydlení, úvěr, rezervu nebo další návazné řešení.</li><li><strong>Dej lidem 3 minuty na přípravu.</strong><br>Řekni jim, ať si rychle odpoví na tři věci: Co už o klientovi vím? Co o něm ještě nevím? Na co se ho potřebuji zeptat?</li><li><strong>Vyzvi jednoho bankéře, aby situaci popsal.</strong><br>Přímá řeč: <em>„Řekni nám stručně: co o klientovi víš, co ještě nevíš a na co se ho chceš zeptat.“</em></li><li><strong>Doptávej se na logiku přípravy.</strong><br>Ptej se: Co je tady pro tebe hlavní? Co potřebuješ zjistit, abys věděl, co klient opravdu řeší? Jak se na to zeptáš otevřeně?</li><li><strong>Trvej na jednoduchosti.</strong><br>Když bude příprava moc široká, vrať ji zpátky: <em>„Zkus to zjednodušit. Co jsou dvě nejdůležitější věci, které potřebuješ zjistit?“</em></li><li><strong>Zapoj ostatní.</strong><br>Přímá řeč: <em>„Co byste se klienta ptali vy? Která otázka vám dává největší smysl?“</em></li><li><strong>Uzavři workshop.</strong><br>Seber 1 pravidlo: <em>„Příprava nemá být složitá. Stačí 3 minuty, během kterých si ujasním, co vím, co nevím a na co se zeptám.“</em></li><li><strong>Zadej úkol do praxe.</strong><br>Každý bankéř si zapíše 3 otázky ke své nejbližší schůzce.</li></ol>\n  </section>\n</div>\n</body>\n</html>", "workshop_2_kombinace_produktu.html": "<!DOCTYPE html>\n<html lang=\"cs\">\n<head>\n<meta charset=\"UTF-8\" />\n<meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\" />\n<title>Workshop 2: Kombinace produktů</title>\n<style>\n:root{\n  --bright-blue:#2087ED;\n  --teal:#02A3A4;\n  --forest:#028661;\n  --apple:#0CB43F;\n  --orange:#FF6613;\n  --aubergine:#721C7A;\n  --stone:#245375;\n  --white:#FFFFFF;\n  --line:#D9E2EC;\n  --anthracite:#303030;\n  --radius:10px;\n  --radius-sm:6px;\n  --shadow:0 10px 24px rgba(36, 83, 117, 0.10);\n}\n*{box-sizing:border-box}\nbody{\n  margin:0;\n  font-family:Inter, Arial, Helvetica, sans-serif;\n  color:var(--anthracite);\n  background:linear-gradient(180deg,#F7F9FC 0%, #EEF4F8 100%);\n  line-height:1.6;\n}\n.wrap{max-width:1000px;margin:0 auto;padding:28px 20px 60px;}\n.hero{\n  background:linear-gradient(135deg,var(--bright-blue) 0%, var(--stone) 100%);\n  color:var(--white);\n  border-radius:var(--radius);\n  padding:28px 26px;\n  box-shadow:var(--shadow);\n  margin-bottom:18px;\n}\n.section{\n  background:var(--white);\n  border:1px solid var(--line);\n  border-radius:var(--radius);\n  padding:22px;\n  box-shadow:var(--shadow);\n  margin-bottom:16px;\n}\nh1{margin:0 0 8px;line-height:1.15}\nh2{margin:0 0 10px;color:var(--stone)}\nh3{margin:16px 0 8px;color:var(--stone)}\np{margin:0 0 12px}\nol,ul{margin:8px 0 0 22px}\nli{margin:6px 0}\n.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}\n.box{border:1px solid var(--line);border-radius:var(--radius-sm);padding:12px;background:#FBFCFE;}\n.quote{\n  background:#F8FBFE;\n  border:1px dashed #C7DDF4;\n  border-radius:var(--radius-sm);\n  padding:14px 16px;\n  margin:10px 0 14px;\n  font-weight:700;\n  color:var(--stone);\n}\n</style>\n</head>\n<body>\n<div class=\"wrap\">\n  <header class=\"hero\">\n    <h1>Workshop 2: Kombinace produktů</h1>\n    <p>Detailní návod pro manažera. Cíl: naučit bankéře přemýšlet v širším řešení pro klienta.</p>\n  </header>\n  <section class=\"section\">\n    <div class=\"grid\"><div class=\"box\"><strong>Délka</strong><br>40 až 50 minut</div><div class=\"box\"><strong>Pomůcky</strong><br>kartičky s kombinacemi nebo seznam kombinací</div><div class=\"box\"><strong>Výstup</strong><br>každý bankéř si odnese 1 kombinaci a 2 argumenty, které použije</div></div>\n    <h2>Krok po kroku</h2>\n    <ol><li><strong>Uveď smysl workshopu.</strong><br>Přímá řeč: <em>„Nechci, abyste klientovi nabízeli jednu izolovanou věc. Chci, abyste přemýšleli, co mu dává smysl jako celek.“</em></li><li><strong>Krátce vysvětli princip.</strong><br>Řekni, že kombinace produktů mají klientovi přinést větší jistotu, rezervu, ochranu nebo lepší dlouhodobé fungování.</li><li><strong>Rozděl tým do dvojic nebo trojic.</strong><br>Každé skupině dej jednu kombinaci, například úvěr + rezerva, úvěr + pojištění, úvěr + spoření.</li><li><strong>Zadej jednoduchý úkol.</strong><br>Přímá řeč: <em>„Řekněte mi, pro jakého klienta tahle kombinace dává smysl a jak byste mu to vysvětlili jednou až dvěma jednoduchými větami.“</em></li><li><strong>Obcházej skupiny a doptávej se.</strong><br>Ptej se: Jakou potřebu tím řešíte? Co klient tím získá? Jak byste to řekli lidsky? Pro koho to vhodné není?</li><li><strong>Nech skupiny prezentovat.</strong><br>Každá skupina řekne kombinaci a 2 až 3 argumenty. Ostatní doplní, co by tam ještě šlo použít.</li><li><strong>Zařaď mini role-play.</strong><br>Jeden je klient, druhý bankéř. Úkol: vysvětlit kombinaci bez produktové hantýrky.</li><li><strong>Uzavři workshop.</strong><br>Přímá řeč: <em>„Když klientovi doporučujeme řešení, neznamená to, že mu tlačíme víc věcí. Znamená to, že mu pomáháme myslet i na jistotu a stabilitu.“</em></li><li><strong>Zadej úkol do praxe.</strong><br>Každý bankéř si vybere jednu kombinaci, kterou příští týden zkusí aktivně použít.</li></ol>\n  </section>\n</div>\n</body>\n</html>", "workshop_3_otazky_misto_produktu.html": "<!DOCTYPE html>\n<html lang=\"cs\">\n<head>\n<meta charset=\"UTF-8\" />\n<meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\" />\n<title>Workshop 3: Otázky místo produktů</title>\n<style>\n:root{\n  --bright-blue:#2087ED;\n  --teal:#02A3A4;\n  --forest:#028661;\n  --apple:#0CB43F;\n  --orange:#FF6613;\n  --aubergine:#721C7A;\n  --stone:#245375;\n  --white:#FFFFFF;\n  --line:#D9E2EC;\n  --anthracite:#303030;\n  --radius:10px;\n  --radius-sm:6px;\n  --shadow:0 10px 24px rgba(36, 83, 117, 0.10);\n}\n*{box-sizing:border-box}\nbody{\n  margin:0;\n  font-family:Inter, Arial, Helvetica, sans-serif;\n  color:var(--anthracite);\n  background:linear-gradient(180deg,#F7F9FC 0%, #EEF4F8 100%);\n  line-height:1.6;\n}\n.wrap{max-width:1000px;margin:0 auto;padding:28px 20px 60px;}\n.hero{\n  background:linear-gradient(135deg,var(--bright-blue) 0%, var(--stone) 100%);\n  color:var(--white);\n  border-radius:var(--radius);\n  padding:28px 26px;\n  box-shadow:var(--shadow);\n  margin-bottom:18px;\n}\n.section{\n  background:var(--white);\n  border:1px solid var(--line);\n  border-radius:var(--radius);\n  padding:22px;\n  box-shadow:var(--shadow);\n  margin-bottom:16px;\n}\nh1{margin:0 0 8px;line-height:1.15}\nh2{margin:0 0 10px;color:var(--stone)}\nh3{margin:16px 0 8px;color:var(--stone)}\np{margin:0 0 12px}\nol,ul{margin:8px 0 0 22px}\nli{margin:6px 0}\n.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}\n.box{border:1px solid var(--line);border-radius:var(--radius-sm);padding:12px;background:#FBFCFE;}\n.quote{\n  background:#F8FBFE;\n  border:1px dashed #C7DDF4;\n  border-radius:var(--radius-sm);\n  padding:14px 16px;\n  margin:10px 0 14px;\n  font-weight:700;\n  color:var(--stone);\n}\n</style>\n</head>\n<body>\n<div class=\"wrap\">\n  <header class=\"hero\">\n    <h1>Workshop 3: Otázky místo produktů</h1>\n    <p>Detailní návod pro manažera. Cíl: naučit bankéře objevovat potřebu klienta přes otevřené otázky.</p>\n  </header>\n  <section class=\"section\">\n    <div class=\"grid\"><div class=\"box\"><strong>Délka</strong><br>30 až 40 minut</div><div class=\"box\"><strong>Pomůcky</strong><br>1 modelová situace, tabule nebo pracovní list</div><div class=\"box\"><strong>Výstup</strong><br>každý bankéř má hotové formulace otázek a návazných vět</div></div>\n    <h2>Krok po kroku</h2>\n    <ol><li><strong>Uveď téma.</strong><br>Přímá řeč: <em>„Klient nám většinou neřekne všechno hned. Proto potřebujeme otázky, které rozhovor otevřou, ne zavřou.“</em></li><li><strong>Dej jednu modelovou situaci.</strong><br>Například klient řeší vybavení domácnosti, ale může být i prostor pro rekonstrukci, rezervu nebo pojištění.</li><li><strong>Nech bankéře 3 až 5 minut psát otázky.</strong><br>Úkol: napsat 3 až 5 otevřených otázek, které pomohou pochopit situaci klienta.</li><li><strong>Společně otázky projděte.</strong><br>Ptej se: Která otázka otevírá rozhovor? Která je zbytečně zavřená? Která pomůže zjistit víc o plánech, obavách nebo prioritách klienta?</li><li><strong>Přepisuj zavřené otázky na otevřené.</strong><br>Například místo „Řešíte bydlení?“ použij „Jak dnes přemýšlíte o svém bydlení?“</li><li><strong>Trénuj návaznost.</strong><br>Ptej se: Co řekneš, když klient odpoví obecně? Jak ho dostaneš do konkrétní situace? Jak se doptáš, aby šel hlouběji?</li><li><strong>Vyber 2 až 3 nejsilnější formulace.</strong><br>Ty si tým zapíše jako věty, které může rovnou používat.</li><li><strong>Uzavři workshop.</strong><br>Přímá řeč: <em>„Nechci, abyste skákali rovnou do produktu. Nejdřív potřebuji, abyste pochopili, co klient opravdu řeší.“</em></li></ol>\n  </section>\n</div>\n</body>\n</html>", "workshop_4_rozbor_realneho_rozhovoru.html": "<!DOCTYPE html>\n<html lang=\"cs\">\n<head>\n<meta charset=\"UTF-8\" />\n<meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\" />\n<title>Workshop 4: Rozbor reálného rozhovoru</title>\n<style>\n:root{\n  --bright-blue:#2087ED;\n  --teal:#02A3A4;\n  --forest:#028661;\n  --apple:#0CB43F;\n  --orange:#FF6613;\n  --aubergine:#721C7A;\n  --stone:#245375;\n  --white:#FFFFFF;\n  --line:#D9E2EC;\n  --anthracite:#303030;\n  --radius:10px;\n  --radius-sm:6px;\n  --shadow:0 10px 24px rgba(36, 83, 117, 0.10);\n}\n*{box-sizing:border-box}\nbody{\n  margin:0;\n  font-family:Inter, Arial, Helvetica, sans-serif;\n  color:var(--anthracite);\n  background:linear-gradient(180deg,#F7F9FC 0%, #EEF4F8 100%);\n  line-height:1.6;\n}\n.wrap{max-width:1000px;margin:0 auto;padding:28px 20px 60px;}\n.hero{\n  background:linear-gradient(135deg,var(--bright-blue) 0%, var(--stone) 100%);\n  color:var(--white);\n  border-radius:var(--radius);\n  padding:28px 26px;\n  box-shadow:var(--shadow);\n  margin-bottom:18px;\n}\n.section{\n  background:var(--white);\n  border:1px solid var(--line);\n  border-radius:var(--radius);\n  padding:22px;\n  box-shadow:var(--shadow);\n  margin-bottom:16px;\n}\nh1{margin:0 0 8px;line-height:1.15}\nh2{margin:0 0 10px;color:var(--stone)}\nh3{margin:16px 0 8px;color:var(--stone)}\np{margin:0 0 12px}\nol,ul{margin:8px 0 0 22px}\nli{margin:6px 0}\n.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}\n.box{border:1px solid var(--line);border-radius:var(--radius-sm);padding:12px;background:#FBFCFE;}\n.quote{\n  background:#F8FBFE;\n  border:1px dashed #C7DDF4;\n  border-radius:var(--radius-sm);\n  padding:14px 16px;\n  margin:10px 0 14px;\n  font-weight:700;\n  color:var(--stone);\n}\n</style>\n</head>\n<body>\n<div class=\"wrap\">\n  <header class=\"hero\">\n    <h1>Workshop 4: Rozbor reálného rozhovoru</h1>\n    <p>Detailní návod pro manažera. Cíl: učit se z praxe na konkrétních situacích.</p>\n  </header>\n  <section class=\"section\">\n    <div class=\"grid\"><div class=\"box\"><strong>Délka</strong><br>30 až 45 minut</div><div class=\"box\"><strong>Pomůcky</strong><br>reálná situace z pobočky nebo stručný přepis rozhovoru</div><div class=\"box\"><strong>Výstup</strong><br>tým ví, co fungovalo, co chybělo a co příště udělat jinak</div></div>\n    <h2>Krok po kroku</h2>\n    <ol><li><strong>Vyber jednu čerstvou situaci.</strong><br>Ideálně něco z posledních dnů, aby to bylo živé a uvěřitelné.</li><li><strong>Dej bezpečný rámec.</strong><br>Přímá řeč: <em>„Nedíváme se na to proto, abychom někoho shodili. Díváme se na to proto, abychom se z toho všichni něco naučili.“</em></li><li><strong>Nech bankéře stručně popsat, co se stalo.</strong><br>Co klient chtěl? Jak bylo téma otevřené? Na co se bankéř ptal? Jak rozhovor skončil?</li><li><strong>Rozebírej rozhovor po částech.</strong><br>Ptej se: Kde bylo téma otevřené dobře? Kde jsme se spokojili moc brzo s první odpovědí? Co jsme potřebovali zjistit víc?</li><li><strong>Hledej další možné otázky.</strong><br>Ptej se: Jaká otevřená otázka tady mohla zaznít? Co by pomohlo jít víc do hloubky? Jak by šlo lépe navázat?</li><li><strong>Hledej další možné řešení.</strong><br>Ptej se: Co dalšího tady mohlo klientovi dávat smysl? Kde byla příležitost pro rezervu, ochranu nebo návazné řešení?</li><li><strong>Zapoj tým.</strong><br>Přímá řeč: <em>„Kdybyste tam byli vy, co byste řekli jinak? Na co byste se doptali? Jaký další krok byste klientovi navrhli?“</em></li><li><strong>Zapiš 2 až 3 poučení a uzavři.</strong><br>Přímá řeč: <em>„Z téhle situace si bereme jedno jasné pravidlo: příště si pohlídáme právě tohle.“</em></li></ol>\n  </section>\n</div>\n</body>\n</html>", "aktivita_10minutovka_na_porade.html": "<!DOCTYPE html>\n<html lang=\"cs\">\n<head>\n<meta charset=\"UTF-8\" />\n<meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\" />\n<title>Aktivita: 10minutovka na poradě</title>\n<style>\n:root{\n  --bright-blue:#2087ED;\n  --teal:#02A3A4;\n  --forest:#028661;\n  --apple:#0CB43F;\n  --orange:#FF6613;\n  --aubergine:#721C7A;\n  --stone:#245375;\n  --white:#FFFFFF;\n  --line:#D9E2EC;\n  --anthracite:#303030;\n  --radius:10px;\n  --radius-sm:6px;\n  --shadow:0 10px 24px rgba(36, 83, 117, 0.10);\n}\n*{box-sizing:border-box}\nbody{\n  margin:0;\n  font-family:Inter, Arial, Helvetica, sans-serif;\n  color:var(--anthracite);\n  background:linear-gradient(180deg,#F7F9FC 0%, #EEF4F8 100%);\n  line-height:1.6;\n}\n.wrap{max-width:1000px;margin:0 auto;padding:28px 20px 60px;}\n.hero{\n  background:linear-gradient(135deg,var(--bright-blue) 0%, var(--stone) 100%);\n  color:var(--white);\n  border-radius:var(--radius);\n  padding:28px 26px;\n  box-shadow:var(--shadow);\n  margin-bottom:18px;\n}\n.section{\n  background:var(--white);\n  border:1px solid var(--line);\n  border-radius:var(--radius);\n  padding:22px;\n  box-shadow:var(--shadow);\n  margin-bottom:16px;\n}\nh1{margin:0 0 8px;line-height:1.15}\nh2{margin:0 0 10px;color:var(--stone)}\nh3{margin:16px 0 8px;color:var(--stone)}\np{margin:0 0 12px}\nol,ul{margin:8px 0 0 22px}\nli{margin:6px 0}\n.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}\n.box{border:1px solid var(--line);border-radius:var(--radius-sm);padding:12px;background:#FBFCFE;}\n.quote{\n  background:#F8FBFE;\n  border:1px dashed #C7DDF4;\n  border-radius:var(--radius-sm);\n  padding:14px 16px;\n  margin:10px 0 14px;\n  font-weight:700;\n  color:var(--stone);\n}\n</style>\n</head>\n<body>\n<div class=\"wrap\">\n  <header class=\"hero\">\n    <h1>Aktivita: 10minutovka na poradě</h1>\n    <p>Krátký formát pro dny, kdy není prostor na celý workshop.</p>\n  </header>\n  <section class=\"section\">\n    <div class=\"grid\"><div class=\"box\"><strong>Délka</strong><br>10 minut</div><div class=\"box\"><strong>Pomůcky</strong><br>1 reálný klient nebo 1 aktuální situace</div><div class=\"box\"><strong>Výstup</strong><br>každý si odnáší jednu otázku nebo jednu větu do praxe</div></div>\n    <h2>Krok po kroku</h2>\n    <ol><li><strong>Vyber jednoho bankéře a jednoho reálného klienta.</strong></li><li><strong>Nech bankéře 2 minuty popsat situaci.</strong><br>Co ví, co neví a co potřebuje zjistit.</li><li><strong>Polož 2 až 3 doplňující otázky.</strong><br>Například: Co ještě potřebuješ pochopit? Jak se na to klienta zeptáš? Kde je tady další příležitost?</li><li><strong>Zapoj tým.</strong><br>Přímá řeč: <em>„Co byste se klienta ptali vy?“</em></li><li><strong>Uzavři to jedním pravidlem.</strong><br>Přímá řeč: <em>„Dnes chci, aby si každý odnesl jednu otázku nebo jednu větu, kterou ještě dnes použije.“</em></li></ol>\n  </section>\n</div>\n</body>\n</html>", "aktivita_sdileni_dobre_praxe.html": "<!DOCTYPE html>\n<html lang=\"cs\">\n<head>\n<meta charset=\"UTF-8\" />\n<meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\" />\n<title>Aktivita: Sdílení dobré praxe</title>\n<style>\n:root{\n  --bright-blue:#2087ED;\n  --teal:#02A3A4;\n  --forest:#028661;\n  --apple:#0CB43F;\n  --orange:#FF6613;\n  --aubergine:#721C7A;\n  --stone:#245375;\n  --white:#FFFFFF;\n  --line:#D9E2EC;\n  --anthracite:#303030;\n  --radius:10px;\n  --radius-sm:6px;\n  --shadow:0 10px 24px rgba(36, 83, 117, 0.10);\n}\n*{box-sizing:border-box}\nbody{\n  margin:0;\n  font-family:Inter, Arial, Helvetica, sans-serif;\n  color:var(--anthracite);\n  background:linear-gradient(180deg,#F7F9FC 0%, #EEF4F8 100%);\n  line-height:1.6;\n}\n.wrap{max-width:1000px;margin:0 auto;padding:28px 20px 60px;}\n.hero{\n  background:linear-gradient(135deg,var(--bright-blue) 0%, var(--stone) 100%);\n  color:var(--white);\n  border-radius:var(--radius);\n  padding:28px 26px;\n  box-shadow:var(--shadow);\n  margin-bottom:18px;\n}\n.section{\n  background:var(--white);\n  border:1px solid var(--line);\n  border-radius:var(--radius);\n  padding:22px;\n  box-shadow:var(--shadow);\n  margin-bottom:16px;\n}\nh1{margin:0 0 8px;line-height:1.15}\nh2{margin:0 0 10px;color:var(--stone)}\nh3{margin:16px 0 8px;color:var(--stone)}\np{margin:0 0 12px}\nol,ul{margin:8px 0 0 22px}\nli{margin:6px 0}\n.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}\n.box{border:1px solid var(--line);border-radius:var(--radius-sm);padding:12px;background:#FBFCFE;}\n.quote{\n  background:#F8FBFE;\n  border:1px dashed #C7DDF4;\n  border-radius:var(--radius-sm);\n  padding:14px 16px;\n  margin:10px 0 14px;\n  font-weight:700;\n  color:var(--stone);\n}\n</style>\n</head>\n<body>\n<div class=\"wrap\">\n  <header class=\"hero\">\n    <h1>Aktivita: Sdílení dobré praxe</h1>\n    <p>Krátký formát pro posilování jistoty a sdílení toho, co reálně funguje.</p>\n  </header>\n  <section class=\"section\">\n    <div class=\"grid\"><div class=\"box\"><strong>Délka</strong><br>10 až 15 minut</div><div class=\"box\"><strong>Pomůcky</strong><br>1 až 2 čerstvé příklady z praxe</div><div class=\"box\"><strong>Výstup</strong><br>tým si odnese konkrétní formulaci nebo princip, který může zkusit</div></div>\n    <h2>Krok po kroku</h2>\n    <ol><li><strong>Začni pozitivně a dej rámec.</strong><br>Přímá řeč: <em>„Dnes si ukážeme, co se povedlo a co z toho můžeme použít všichni.“</em></li><li><strong>Vyzvi 1 až 2 lidi, aby popsali, co se povedlo.</strong></li><li><strong>Doptávej se do detailu.</strong><br>Ptej se: Co přesně jsi řekl? Proč si myslíš, že to zafungovalo? Jak klient reagoval? Co by šlo použít i u jiných klientů?</li><li><strong>Nech tým vytáhnout použitelnou větu nebo princip.</strong></li><li><strong>Uzavři společným závazkem.</strong><br>Přímá řeč: <em>„Co z toho zkusíme všichni příští týden?“</em></li></ol>\n  </section>\n</div>\n</body>\n</html>"};
+
+function downloadEmbeddedFile(filename) {
+  const content = embeddedDetailFiles[filename];
+  if (!content) return;
+  const blob = new Blob([content], { type: "text/html;charset=utf-8" });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement("a");
+  a.href = url;
+  a.download = filename;
+  document.body.appendChild(a);
+  a.click();
+  a.remove();
+  setTimeout(() => URL.revokeObjectURL(url), 1000);
+}
+
+document.addEventListener("click", function(e) {
+  const link = e.target.closest("[data-download]");
+  if (!link) return;
+  e.preventDefault();
+  downloadEmbeddedFile(link.getAttribute("data-download"));
+});
+</script>
+</body>
+</html>
+
